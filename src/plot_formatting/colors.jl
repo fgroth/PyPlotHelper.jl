@@ -76,8 +76,12 @@ function get_colormap(quantity::String="rho")
         return "inferno" #"plasma"
     elseif lowercase(quantity) in ["t(u)","t","temp"]
         return "inferno"
+    elseif lowercase(quantity) in ["dm"]
+        return "cividis"
     elseif lowercase(quantity) in ["stars"]
         return "gray"
+    elseif lowercase(quantity) in ["z", "metallicity", "metals"]
+        return "viridis"
     elseif startswith(uppercase(quantity),"X-RAY")
         return "afmhot"
     elseif contains(quantity,"SZ")
